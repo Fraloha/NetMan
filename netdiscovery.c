@@ -195,6 +195,19 @@ void reverse(char s[], size_t len) {
     }
 }
 
+void hex_dump(const void *data, size_t size) {
+    const unsigned char *byte_data = (const unsigned char *)data;
+    for (size_t i = 0; i < size; i++) {
+        printf("%02X ", byte_data[i]);
+        if ((i + 1) % 16 == 0) {
+            printf("\n");
+        }
+    }
+    if (size % 16 != 0) {
+        printf("\n");
+    }
+}
+
 size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     //DNS query
     unsigned short int header[6];
