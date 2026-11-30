@@ -231,7 +231,7 @@ size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
 
     //Building the QNAME.
     unsigned int offset = 0;
-    uint16_t *word_data = calloc(strlen(host_name) + 2, sizeof(uint16_t));
+    //uint16_t *word_data = calloc(strlen(host_name) + 2, sizeof(uint16_t));
     char *tokens = strtok(host_name, ".");
     uint8_t *data = calloc(strlen(host_name), sizeof(uint8_t));
 
@@ -335,8 +335,9 @@ int main(int argc, char *argv[]) {
                 break;
             adapterCursor = adapterCursor->Next;
         }
-        char buffer[30];
-        reverse_DNS(interfaceAddress, buffer, 30);
+        IPAddr addr;
+        char name[30];
+        reverse_DNS(inet_pton(AF_INET, interfaceAddress, &addr), name, 30);
 
         if (subnet_prefix == -1)
             printf("An adapter with this address does not exist in the current computer.\n\n");
