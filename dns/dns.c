@@ -1,18 +1,23 @@
 #include "dns.h"
 #include "utils/utils.h"
+#include <stdio.h>
 
 size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     //DNS query
     unsigned short int header[6];
-    char host_name[30] = "arpa.in-addr.";
-    char IP[16];
+    const char *host_name = ".in-addr.arpa";
+    char name[30];
 
     //Creating the QNAME
-    inet_ntop(AF_INET, &address, IP, 16);
-    strcat(host_name, IP);
 
-    //Reversing the string.
-    reverse(host_name, 30);
+    //Reversing the ip.
+    uint32_t reverse_IP = (address & (255U << 24)) >> 24;
+    reverse_IP |= (address & (255U << 16)) >> 8;
+    reverse_IP |= (address & (255U << 8)) << 8;
+    reverse_IP |= (address & 255U) << 24;
+
+    inet_ntop(AF_INET, &reverse_IP, name, 16);
+    strcat(name, host_name);
 
     //Building it up
     header[0] = htons(100);         //ID
@@ -22,30 +27,14 @@ size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     header[4] = htons(0);           //NSCOUNT
     header[5] = htons(0);           //ARCOUNT
 
-    //Building the QNAME.
-    unsigned int offset = 0;
-    //uint16_t *word_data = calloc(strlen(host_name) + 2, sizeof(uint16_t));
-    char *tokens = strtok(host_name, ".");
-    uint8_t *data = calloc(strlen(host_name), sizeof(uint8_t));
-
-    while (tokens != NULL) {
-        unsigned int i = 0;
-
-        data[offset] = (uint8_t) strlen(tokens);
-        for (i = 0; i < data[offset]; i++) {
-            data[offset + i] = (uint8_t) tokens[i];
-        }
-        offset += i;
-        tokens = strtok(NULL, ".");
-    }
-    data[offset + 1] = 0;
-
     //Building the QTYPE e QCLASS.
     short int q_type = htons(12);
     short int q_class = htons(1);
 
+    printf("Header:\n");
     hex_dump(header, sizeof(header));
-    hex_dump(data, sizeof(char) * strlen(host_name));
+    printf("Payload:\n");
+    hex_dump(name, 30);
     
 
     //Temporary: remove these casts when the values get used.
