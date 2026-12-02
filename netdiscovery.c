@@ -5,6 +5,7 @@
 #include <iphlpapi.h>
 #include <ws2tcpip.h>
 #include <stdint.h>
+#include "dns/dns.h"
 
 #define MAC_ADDRESS_LENGTH 8
 #define MAX_COMMAND_LENGTH 100
