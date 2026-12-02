@@ -262,7 +262,8 @@ int main(int argc, char *argv[]) {
         }
         IPAddr addr;
         char name[30];
-        reverse_DNS(inet_pton(AF_INET, interfaceAddress, &addr), name, 30);
+        inet_pton(AF_INET, interfaceAddress, &addr);
+        reverse_DNS(addr, name, 30);
 
         if (subnet_prefix == -1)
             printf("An adapter with this address does not exist in the current computer.\n\n");
