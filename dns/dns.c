@@ -1,4 +1,5 @@
 #include "dns.h"
+#include "utils/utils.h"
 
 size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     //DNS query
@@ -44,7 +45,7 @@ size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     short int q_class = htons(1);
 
     hex_dump(header, sizeof(header));
-
+    hex_dump(data, sizeof(char) * strlen(host_name));
     
 
     //Temporary: remove these casts when the values get used.
