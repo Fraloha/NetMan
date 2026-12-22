@@ -1,0 +1,48 @@
+#include "dns.h"
+#include "utils/utils.h"
+#include <stdio.h>
+
+size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
+    //DNS query
+    unsigned short int header[6];
+    const char *host_name = ".in-addr.arpa";
+    char name[30];
+
+    //Creating the QNAME
+
+    //Reversing the ip.
+    uint32_t reverse_IP = (address & (255U << 24)) >> 24;
+    reverse_IP |= (address & (255U << 16)) >> 8;
+    reverse_IP |= (address & (255U << 8)) << 8;
+    reverse_IP |= (address & 255U) << 24;
+
+    inet_ntop(AF_INET, &reverse_IP, name, 16);
+    strcat(name, host_name);
+
+    //Building it up
+    header[0] = htons(100);         //ID
+    header[1] = htons(1 << 8);      //Flags
+    header[2] = htons(1);           //QDCOUNT
+    header[3] = htons(0);           //ANCOUNT
+    header[4] = htons(0);           //NSCOUNT
+    header[5] = htons(0);           //ARCOUNT
+
+    //Building the QTYPE e QCLASS.
+    short int q_type = htons(12);
+    short int q_class = htons(1);
+
+    printf("Header:\n");
+    hex_dump(header, sizeof(header));
+    printf("Payload:\n");
+    hex_dump(name, 30);
+    
+
+    //Temporary: remove these casts when the values get used.
+    (void) header;
+    (void) q_type;
+    (void) q_class;
+    (void) name_buffer;
+    (void) buffer_len;
+
+    return 0;
+}
