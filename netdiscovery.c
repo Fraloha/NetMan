@@ -252,6 +252,9 @@ size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     short int q_class = htons(1);
 
     hex_dump(header, sizeof(header));
+    hex_dump(data, strlen(host_name) + 2);
+    hex_dump(&q_type, sizeof(q_type));
+    hex_dump(&q_class, sizeof(q_class));
 
     //Temporary: remove these casts when the values get used.
     (void) header;
@@ -337,7 +340,8 @@ int main(int argc, char *argv[]) {
         }
         IPAddr addr;
         char name[30];
-        reverse_DNS(inet_pton(AF_INET, interfaceAddress, &addr), name, 30);
+        inet_pton(AF_INET, interfaceAddress, &addr);
+        reverse_DNS(addr, name, 30);
 
         if (subnet_prefix == -1)
             printf("An adapter with this address does not exist in the current computer.\n\n");
