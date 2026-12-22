@@ -6,10 +6,9 @@
 #include <ws2tcpip.h>
 #include <stdint.h>
 #include "dns/dns.h"
+#include "utils/utils.h"
+#include "arp/arp.h"
 
-
-
-//Arp Sweep Thread
 
 void show_info(IP_ADAPTER_ADDRESSES *adapter) {
     char IPV4[16];
@@ -39,7 +38,8 @@ void show_info(IP_ADAPTER_ADDRESSES *adapter) {
         print_mac(adapter->PhysicalAddress);
         printf("\n");
         printf("MAC Address: ");
-        printf("%s\n", get_mac_string(adapter->PhysicalAddress, adapter->PhysicalAddressLength));
+        char *mac_string = get_mac_string(adapter->PhysicalAddress, adapter->PhysicalAddressLength);
+        printf("%s\n", mac_string);
         
         printf("\n\n");
         adapter = adapter->Next;

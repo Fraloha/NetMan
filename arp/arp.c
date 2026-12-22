@@ -1,11 +1,6 @@
 #include "arp.h"
+#include "utils/utils.h"
 
-typedef struct {
-    IPAddr target;
-    IPAddr src;
-    BYTE mac[MAC_ADDRESS_LENGTH];
-    BOOL found;
-} RECORD_NETWORK_DATA;
 
 RECORD_NETWORK_DATA info[MAX_HOST_SUBNET - 1];
 

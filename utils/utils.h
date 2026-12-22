@@ -1,7 +1,6 @@
-#include <stddef.h>
+#include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <windows.h>
 #define MAC_ADDRESS_LENGTH 8
 #pragma once
 
