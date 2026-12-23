@@ -7,17 +7,24 @@ size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     unsigned short int header[6];
     const char *label_in_addr = "in-addr";
     const char *label_arpa = "arpa";
-    char name[30];
+    char name[16];
 
-    //Creating the QNAME
+    inet_ntop(AF_INET, &address, name, 16);
+    char *token = strtok(name, ".");
+    uint8_t name_offset = 0;
 
-    //Reversing the ip.
-    uint32_t reverse_IP = (address & (255U << 24)) >> 24;
-    reverse_IP |= (address & (255U << 16)) >> 8;
-    reverse_IP |= (address & (255U << 8)) << 8;
-    reverse_IP |= (address & 255U) << 24;
-
-    inet_ntop(AF_INET, &reverse_IP, name, 16);
+    while (token != NULL) {
+        size_t token_len = strlen(token);
+        name[name_offset] = token_len;
+        unsigned int i = 0;
+        while(token[i] != 0) {
+            // Process each character in the token
+            name[name_offset + i + 1] = token[i];
+            i++;
+        }
+        name_offset += token_len + 1;
+        token = strtok(NULL, ".");
+    }
 
     //Adding the labels to the name buffer.
     uint8_t offset = strlen(label_in_addr);
