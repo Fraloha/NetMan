@@ -8,23 +8,24 @@ size_t reverse_DNS(IPAddr address, char *name_buffer, size_t buffer_len) {
     const char *label_in_addr = "in-addr";
     const char *label_arpa = "arpa";
     char name[16];
+    char q_name[30];
 
     inet_ntop(AF_INET, &address, name, 16);
-    char *token = strtok(name, ".");
-    uint8_t name_offset = 0;
 
-    while (token != NULL) {
-        size_t token_len = strlen(token);
-        name[name_offset] = token_len;
-        unsigned int i = 0;
-        while(token[i] != 0) {
-            // Process each character in the token
-            name[name_offset + i + 1] = token[i];
-            i++;
-        }
-        name_offset += token_len + 1;
-        token = strtok(NULL, ".");
-    }
+    char *first_octet = strtok(name, ".");
+    char *second_octet = strtok(NULL, ".");
+    char *third_octet = strtok(NULL, ".");
+    char *fourth_octet = strtok(NULL, ".");
+
+    q_name[0] = strlen(fourth_octet);
+    memcpy(q_name + 1, fourth_octet, q_name[0]);
+    q_name[q_name[0] + 1] = strlen(third_octet);
+    memcpy(q_name + q_name[0] + 2, third_octet, q_name[q_name[0] + 1]);
+    q_name[q_name[0] + q_name[0] + 2] = strlen(second_octet);
+    memcpy(q_name + q_name[0] + q_name[q_name[0] + 2] + 1, second_octet, q_name[q_name[0] + q_name[q_name[0] + 2] + 1]);
+    q_name[q_name[0] + q_name[q_name[0] + 2] + 1] = strlen(first_octet);
+    memcpy(q_name + q_name[0] + q_name[q_name[0] + q_name[q_name[0] + 2] + 1] + 1, first_octet, q_name[q_name[0] + q_name[q_name[0] + 2] + 1]);
+
 
     //Adding the labels to the name buffer.
     uint8_t offset = strlen(label_in_addr);
